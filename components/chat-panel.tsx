@@ -12,7 +12,6 @@ import { ChatEmptyState } from "./chat-empty-state";
 import { DEFAULT_AI_SETTINGS } from "@/lib/ai-config";
 import { getTasks } from "@/lib/storage";
 import { getCurrentWeekDates } from "@/lib/date";
-import { cn } from "@/lib/utils";
 
 function buildStudyContext(): string {
   const weekDates = getCurrentWeekDates();
@@ -114,7 +113,7 @@ export function ChatPanel() {
   }
 
   return (
-    <div className="flex flex-col h-full max-h-[calc(100vh-8rem)]">
+    <div className="flex flex-col flex-1 min-h-0">
       <div className="flex items-center gap-3 pb-4 border-b border-gray-200/60 dark:border-gray-800/60 flex-wrap">
         <ModelSelector value={model} onChange={setModel} disabled={isLoading} />
 
@@ -140,7 +139,7 @@ export function ChatPanel() {
         )}
       </div>
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto py-6 space-y-4">
+      <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto hide-scrollbar py-6 space-y-4">
         {messages.length === 0 && !error ? (
           <ChatEmptyState />
         ) : (
@@ -167,7 +166,7 @@ export function ChatPanel() {
         )}
       </div>
 
-      <div className={cn("pt-4 border-t border-gray-200/60 dark:border-gray-800/60")}>
+      <div className="shrink-0 pt-4 pb-2 border-t border-gray-200/60 dark:border-gray-800/60">
         <ChatInput onSend={handleSend} disabled={isLoading} />
       </div>
     </div>
